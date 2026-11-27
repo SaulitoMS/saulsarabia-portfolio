@@ -1,0 +1,59 @@
+.hero {
+  background: #111113;
+  padding: clamp(8rem, 16vw, 12rem) clamp(1rem, 3vw, 2.5rem)
+    clamp(3rem, 6vw, 5rem);
+}
+
+.inner {
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.badgeRow {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.7rem 1.1rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: 1rem;
+  white-space: nowrap;
+}
+
+.line {
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.title {
+  margin: 0 0 1.75rem;
+  max-width: 60rem;
+  font-size: clamp(2.5rem, 7vw, 6rem);
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.accent {
+  font-weight: 600;
+  color: #fff;
+}
+
+.description {
+  margin: 0;
+  max-width: 44rem;
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  font-weight: 300;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.6);
+}
