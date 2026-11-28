@@ -2,23 +2,36 @@ import styles from "./Experience.module.css";
 
 const experiences = [
   {
-    company: "Nombre de la empresa",
+    company: "Uruz Envía y Recibe",
     role: "Desarrollador Full Stack",
-    period: "2024 - presente",
+    period: " Noviembre 2025 - presente",
     highlights: [
-      "Describe aquí un logro con resultado medible (por ejemplo, mejora de rendimiento o reducción de errores).",
-      "Describe aquí un proyecto o módulo que construiste de principio a fin y las tecnologías que usaste.",
-      "Describe aquí una responsabilidad de liderazgo, mentoría o mejora de procesos.",
+      "Diseñé e implementé un sistema con Google Maps y Google Fleet que redujo en 60% los kilómetros y tiempos de viaje, permitiendo +50 entregas diarias por chofer y aumentando en 25% la eficiencia de los procesos intervenidos.",
+      "Desarrollé la aplicación móvil con seguimiento en tiempo real, escaneo de guías, navegación por voz, prueba de entrega (POD), cobro contra entrega (COD) y firma con coordenadas.",
+      "Integré notificaciones en tiempo real a sucursales mediante webhooks y avisos automáticos por WhatsApp cuando el paquete del cliente es el siguiente en entregarse.",
+      "Construí un panel analítico con indicadores de ventas, forecast, recursos humanos, inventarios y mapas de calor para apoyar la toma de decisiones.",
+      "Creé el portal web con panel administrativo, 99% en Lighthouse SEO, consulta y cotización 90% más rápida y acceso protegido por whitelist de IPs.",
+      "Desarrollé una app móvil con validación biométrica respaldada por una API en Python con detección de vida para prevenir suplantaciones."
     ],
   },
   {
-    company: "Nombre de la empresa",
+    company: "Grupo Quimia",
     role: "Desarrollador de Software",
-    period: "2022 - 2024",
+    period: "Enero 2025 - Noviembre 2025",
     highlights: [
-      "Describe aquí un logro con resultado medible.",
-      "Describe aquí una funcionalidad o integración relevante que desarrollaste.",
-      "Describe aquí una mejora de calidad, pruebas o despliegue que impulsaste.",
+      "Desarrollé la plataforma web administrable para centralizar la presencia digital y el contenido del proyecto.",
+      "Construí extensiones personalizadas para adaptar las funcionalidades y flujos internos a las necesidades del negocio.",
+      "Implementé envío automatizado de newsletters, optimización de SEO técnico y Google Analytics para medir el rendimiento y alcance.",
+    ],
+  },
+  {
+    company: "Uruz Envía y Recibe",
+    role: "Practicante",
+    period: "Agosto 2024 - Diciembre 2024",
+    highlights: [
+      "Construí una API RESTful en Python (Flask) con PostgreSQL y WebSockets para el seguimiento de unidades en tiempo real.",
+      "Documenté los endpoints de la API para facilitar su consumo, pruebas e integración con otros módulos.",
+      "Desarrollé una interfaz web con React, Node.js y Leaflet para automatizar el registro de entradas y salidas de unidades en sucursales.",
     ],
   },
 ];

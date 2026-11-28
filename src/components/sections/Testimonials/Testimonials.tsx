@@ -4,30 +4,30 @@ import styles from "./Testimonials.module.css";
 
 const testimonials = [
   {
-    quote: "Mentored our junior devs and fostered a culture of clean code.",
-    name: "Mark Chen",
-    role: "Senior Engineering Manager @ Atlas Software",
+    quote: "Es el mejor.",
+    name: "Saul Sarabia",
+    role: "Programador Fullstack @ Uruz",
     avatar: "/images/testimonials/mark.jpg",
   },
   {
     quote:
-      "He championed our adoption of TypeScript and a new component library. His advocacy for best practices significantly leveled up our codebase quality and team velocity.",
-    name: "Ben Carter",
-    role: "Software Engineer @ Atlas Software",
+      "Es el mejor.",
+    name: "Saul Sarabia",
+    role: "Programador Fullstack @ Uruz",
     avatar: "/images/testimonials/ben.jpg",
   },
   {
     quote:
-      "A rare mix of design taste and code discipline. He doesn't just build features; he builds better developers.",
-    name: "Sarah Jones",
-    role: "Director of Product @ Blockledge",
+      "Es el mejor.",
+    name: "Saul Sarabia",
+    role: "Programador Fullstack @ Uruz",
     avatar: "/images/testimonials/sarah.jpg",
   },
   {
     quote:
-      "Calm, capable, and reliable. The person you want on your side during a critical production issue.",
-    name: "Maria Rodriguez",
-    role: "CTO @ Blockledge",
+      "Es el mejor.",
+    name: "Saul Sarabia",
+    role: "Programador Fullstack @ Uruz",
     avatar: "/images/testimonials/maria.jpg",
   },
 ];
