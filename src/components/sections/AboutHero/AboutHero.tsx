@@ -31,12 +31,13 @@ export default function AboutHero() {
         </h1>
 
         <p className={styles.description}>
-          Soy Saúl Sarabia, ingeniero en software y desarrollador full stack
-          con experiencia construyendo aplicaciones web de principio a fin:
-          desde el diseño de la interfaz y la lógica del servidor hasta la
-          base de datos y el despliegue en la nube. Me apasiona escribir
-          código limpio, cuidar el rendimiento y crear soluciones que
-          resuelvan problemas concretos para las personas y los negocios.
+          Soy Saúl Sarabia, ingeniero en software egresado en 2025 de la
+          Universidad Autónoma de Occidente y desarrollador full stack con dos
+          años de experiencia construyendo aplicaciones web de principio a fin:
+          desde el diseño de la interfaz y la lógica del servidor hasta la base
+          de datos y el despliegue en la nube. Me apasiona escribir código
+          limpio, cuidar el rendimiento y crear soluciones que resuelvan
+          problemas concretos para las personas y los negocios.
         </p>
       </div>
     </section>

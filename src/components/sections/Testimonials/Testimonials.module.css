@@ -64,6 +64,8 @@
   font-weight: 300;
   line-height: 1.6;
   color: rgba(255, 255, 255, 0.5);
+  text-align: justify;
+  hyphens: auto;
 }
 
 /* Columnas de testimonios */
@@ -100,6 +102,8 @@
   line-height: 1.35;
   letter-spacing: -0.02em;
   color: #fff;
+  text-align: justify;
+  hyphens: auto;
 }
 
 .author {
