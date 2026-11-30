@@ -238,6 +238,13 @@
   }
 }
 
+/* Laptops y pantallas grandes (mouse/trackpad) */
+@media (min-width: 1025px) and (hover: hover) and (pointer: fine) {
+  .image {
+    transform: translateX(5vw);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .dot::after {
     animation: none;
