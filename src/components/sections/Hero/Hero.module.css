@@ -199,11 +199,11 @@
   }
 
   .image {
-    object-position: 50% 100%;
-    transform: scale(2.05);
-    transform-origin: 38% 100%;
+    object-position: 50% 0%;
+    transform: translateY(35vw) scale(2.05);
+    transform-origin: 38% 0%;
   }
-  
+
   .availability {
     white-space: normal;
     width: max-content;
