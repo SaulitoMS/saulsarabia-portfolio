@@ -1,4 +1,4 @@
-import Image from "next/image";
+import SkeletonImage from "@/components/ui/SkeletonImage/SkeletonImage";
 import Link from "next/link";
 import type { Project } from "@/data/projects";
 import styles from "./ProjectDetailHero.module.css";
@@ -44,7 +44,7 @@ export default function ProjectDetailHero({ project }: { project: Project }) {
         </div>
 
         <div className={styles.media}>
-          <Image
+          <SkeletonImage
             src={project.image}
             alt={project.alt}
             fill

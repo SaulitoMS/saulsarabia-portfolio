@@ -1,4 +1,4 @@
-import Image from "next/image";
+import SkeletonImage from "@/components/ui/SkeletonImage/SkeletonImage";
 import { projects } from "@/data/projects";
 import styles from "./Projects.module.css";
 
@@ -51,7 +51,7 @@ export default function Projects() {
             <li key={project.title}>
               <article className={styles.card}>
                 <div className={styles.media}>
-                  <Image
+                  <SkeletonImage
                     src={project.image}
                     alt={project.alt}
                     fill

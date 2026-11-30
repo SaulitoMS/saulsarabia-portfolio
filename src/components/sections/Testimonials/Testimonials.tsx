@@ -1,4 +1,4 @@
-import Image from "next/image";
+import SkeletonImage from "@/components/ui/SkeletonImage/SkeletonImage";
 
 import styles from "./Testimonials.module.css";
 
@@ -39,7 +39,7 @@ function Card({ item }: { item: (typeof testimonials)[number] }) {
         <p>&ldquo;{item.quote}&rdquo;</p>
       </blockquote>
       <figcaption className={styles.author}>
-        <Image
+        <SkeletonImage
           src={item.avatar}
           alt={`Foto de ${item.name}`}
           width={80}

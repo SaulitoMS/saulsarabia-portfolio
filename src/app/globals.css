@@ -19,3 +19,18 @@ body {
 body {
   overscroll-behavior-y: none;
 }
+
+.skeleton {
+  background: linear-gradient(90deg, #1c1c1f 0%, #2c2c31 50%, #1c1c1f 100%) !important;
+  background-size: 200% 100% !important;
+  animation: skeleton-shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes skeleton-shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton { animation: none; }
+}
