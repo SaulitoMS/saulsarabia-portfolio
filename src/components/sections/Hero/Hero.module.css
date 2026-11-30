@@ -199,10 +199,11 @@
   }
 
   .image {
-    transform: translateY(12dvh) scale(2, 2.2);
-    transform-origin: 30% 50%;
+    object-position: 50% 100%;
+    transform: scale(2.05);
+    transform-origin: 38% 100%;
   }
-
+  
   .availability {
     white-space: normal;
     width: max-content;
@@ -210,7 +211,6 @@
     text-align: center;
   }
 }
-
 
 /* Tablets e iPads en vertical (iPad, iPad Pro 11" y 13", tablets Android grandes) */
 @media (min-width: 601px) and (max-width: 1280px) and (orientation: portrait) {
