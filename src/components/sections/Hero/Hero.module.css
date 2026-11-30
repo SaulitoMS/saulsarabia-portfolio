@@ -211,6 +211,33 @@
   }
 }
 
+
+/* Tablets e iPads en vertical (iPad, iPad Pro 11" y 13", tablets Android grandes) */
+@media (min-width: 601px) and (max-width: 1280px) and (orientation: portrait) {
+  .title {
+    justify-content: flex-start;
+    padding-top: clamp(6rem, 14dvh, 12rem);
+  }
+
+  .image {
+    transform: translate(12vw, 3dvh) scale(1.45);
+    transform-origin: 50% 50%;
+  }
+}
+
+/* Tablets e iPads en horizontal (iPad Air, iPad Pro 11" y 13") */
+@media (min-width: 901px) and (max-width: 1440px) and (orientation: landscape) {
+  .title {
+    justify-content: flex-start;
+    padding-top: clamp(5.5rem, 13dvh, 9rem);
+  }
+
+  .image {
+    transform: translateX(6vw) scale(1.2);
+    transform-origin: 50% 50%;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .dot::after {
     animation: none;
