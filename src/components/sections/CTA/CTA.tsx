@@ -1,4 +1,4 @@
-
+import Link from "next/link";
 import styles from "./CTA.module.css";
 
 
@@ -21,7 +21,7 @@ export default function CTA() {
           idea y la convertimos en un producto digital.
         </p>
 
-        <a href="mailto:hola@saulsarabia.com" className={styles.button}>
+        <Link href="/contacto" className={styles.button}>
           Hablemos
           <svg
             width="18"
@@ -36,7 +36,7 @@ export default function CTA() {
           >
             <path d="M7 17 17 7M8 7h9v9" />
           </svg>
-        </a>
+        </Link>
       </div>
     </section>
   );

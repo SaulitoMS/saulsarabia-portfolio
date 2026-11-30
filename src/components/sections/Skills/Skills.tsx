@@ -8,25 +8,45 @@ const skillGroups = [
     skills: [
       { name: "React", level: 5 },
       { name: "Next.js", level: 5 },
-      { name: "TypeScript", level: 5 },
-      { name: "Framer", level: 4 },
+      { name: "JavaScript", level: 5 },
+      { name: "Tailwind CSS", level: 4 },
+      { name: "Angular", level: 3 },
     ],
   },
   {
-    title: "Desarrollo Backend",
+    title: "Backend y bases de datos",
     skills: [
       { name: "Node.js", level: 5 },
-      { name: "C#", level: 4 },
-      { name: "Python", level: 4 },
+      { name: "Python (Flask)", level: 4 },
       { name: "PostgreSQL", level: 4 },
+      { name: "Java (Spring Boot)", level: 3 },
+      { name: "C#", level: 4 },
+      { name: "C++", level: 3 },
+      { name: "MySQL", level: 3 },
+    ],
+  },
+  {
+    title: "Desarrollo móvil",
+    skills: [
+      { name: "Kotlin", level: 4 },
+      { name: "Flutter", level: 3 },
+    ],
+  },
+  {
+    title: "Web y CMS",
+    skills: [
+      { name: "WordPress", level: 4 },
+      { name: "PHP", level: 4 },
+      { name: "SEO técnico", level: 4 },
+      { name: "Google Analytics", level: 4 },
     ],
   },
   {
     title: "Infraestructura y herramientas",
     skills: [
+      { name: "Git", level: 5 },
       { name: "Docker", level: 4 },
       { name: "Azure", level: 4 },
-      { name: "C++", level: 3 },
     ],
   },
 ];
@@ -72,7 +92,7 @@ export default function Skills() {
               >
                 <path d="M16 18l6-6-6-6M8 6l-6 6 6 6" />
               </svg>
-              Skills
+              Habilidades
             </span>
             <span className={styles.line} aria-hidden="true" />
           </div>

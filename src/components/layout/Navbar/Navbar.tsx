@@ -4,11 +4,15 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import styles from "./Navbar.module.css";
 
-const links = [
+const links: { href: string; label: string; external?: boolean }[] = [
   { href: "/proyectos", label: "proyectos" },
   { href: "/sobre-mi", label: "sobre mí" },
-  { href: "/#contacto", label: "contacto" },
-  { href: "/#blog", label: "blog" },
+  { href: "/contacto", label: "contacto" },
+  {
+    href: "https://open.spotify.com/playlist/06bmOlmMyRzALaaTqMd7Pk",
+    label: "playlist",
+    external: true,
+  },
 ];
 
 export default function Navbar() {
@@ -60,15 +64,26 @@ export default function Navbar() {
         >
           {links.map((link) => (
             <li key={link.href}>
-              <Link href={link.href} onClick={() => setOpen(false)}>
-                {link.label}
-              </Link>
+              {link.external ? (
+                <a
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setOpen(false)}
+                >
+                  {link.label}
+                </a>
+              ) : (
+                <Link href={link.href} onClick={() => setOpen(false)}>
+                  {link.label}
+                </Link>
+              )}
             </li>
           ))}
         </ul>
 
         <a
-          href="/cv/cv.pdf"
+          href="/cv/CV Saul Sarabia.pdf"
           download="Saul-Sarabia-CV.pdf"
           className={styles.cv}
         >

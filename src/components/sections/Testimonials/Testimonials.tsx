@@ -4,31 +4,31 @@ import styles from "./Testimonials.module.css";
 
 const testimonials = [
   {
-    quote: "Es el mejor.",
+    quote: "Lorem Ipsum",
     name: "Saul Sarabia",
     role: "Programador Fullstack @ Uruz",
-    avatar: "/images/testimonials/mark.jpg",
+    avatar: "/images/testimonials/saul.jpeg",
   },
   {
     quote:
-      "Es el mejor.",
+      "Lorem Ipsum",
     name: "Saul Sarabia",
     role: "Programador Fullstack @ Uruz",
-    avatar: "/images/testimonials/ben.jpg",
+    avatar: "/images/testimonials/saul.jpeg",
   },
   {
     quote:
-      "Es el mejor.",
+      "Lorem Ipsum",
     name: "Saul Sarabia",
     role: "Programador Fullstack @ Uruz",
-    avatar: "/images/testimonials/sarah.jpg",
+    avatar: "/images/testimonials/saul.jpeg",
   },
   {
     quote:
-      "Es el mejor.",
+      "Lorem Ipsum",
     name: "Saul Sarabia",
     role: "Programador Fullstack @ Uruz",
-    avatar: "/images/testimonials/maria.jpg",
+    avatar: "/images/testimonials/saul.jpeg",
   },
 ];
 
@@ -83,30 +83,30 @@ export default function Testimonials() {
                 <path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
                 <path d="M8 10h.01M12 10h.01M16 10h.01" />
               </svg>
-              Testimonials
+              Testimonios
             </span>
             <span className={styles.line} aria-hidden="true" />
           </div>
 
           <h2 id="testimonials-title" className={styles.title}>
-            Past <span className={styles.accent}>priceless</span> comments
+            Comentarios <span className={styles.accent}>invaluables</span>
           </h2>
 
           <p className={styles.subtitle}>
-            Things that linger in my past co-workers and clients mind after
-            working with me from various point of views.
+            Lo que queda en la mente de mis excompañeros y clientes después de
+            trabajar conmigo, desde distintos puntos de vista.
           </p>
         </div>
 
         <div className={styles.columns}>
           <div className={styles.column}>
-            {colA.map((item) => (
-              <Card key={item.name} item={item} />
+            {colA.map((item, i) => (
+              <Card key={`a-${i}`} item={item} />
             ))}
           </div>
           <div className={`${styles.column} ${styles.offset}`}>
-            {colB.map((item) => (
-              <Card key={item.name} item={item} />
+            {colB.map((item, i) => (
+              <Card key={`b-${i}`} item={item} />
             ))}
           </div>
         </div>

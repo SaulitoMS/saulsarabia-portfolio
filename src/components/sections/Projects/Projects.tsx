@@ -31,18 +31,18 @@ export default function Projects() {
                 <path d="M6 18h6" />
                 <rect x="15" y="10" width="7" height="11" rx="1.5" />
               </svg>
-              Projects
+              Proyectos
             </span>
             <span className={styles.line} aria-hidden="true" />
           </div>
 
           <h2 id="projects-title" className={styles.title}>
-            Featured <span className={styles.accent}>project</span> showcase
+            Proyectos <span className={styles.accent}>destacados</span>
           </h2>
 
           <p className={styles.subtitle}>
-            The standard of work I thrive to achieve every time I got my hands
-            on new things.
+            El nivel de calidad que busco alcanzar cada vez que me pongo a
+            trabajar en algo nuevo.
           </p>
         </div>
 
