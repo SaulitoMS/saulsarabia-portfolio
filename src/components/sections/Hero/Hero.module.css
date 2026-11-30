@@ -193,6 +193,16 @@
 }
 
 @media (max-width: 600px) {
+  .title {
+    justify-content: flex-start;
+    padding-top: clamp(6rem, 14vh, 8rem);
+  }
+
+  .image {
+    transform: translateY(12dvh) scale(2, 2.2);
+    transform-origin: 30% 50%;
+  }
+
   .availability {
     white-space: normal;
     width: max-content;

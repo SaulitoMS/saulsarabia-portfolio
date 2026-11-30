@@ -9,7 +9,7 @@ const links: { href: string; label: string; external?: boolean }[] = [
   { href: "/sobre-mi", label: "sobre mí" },
   { href: "/contacto", label: "contacto" },
   {
-    href: "https://open.spotify.com/playlist/06bmOlmMyRzALaaTqMd7Pk",
+    href: "https://open.spotify.com/playlist/7IWOffpcFA6bUxnye6TAeT?si=ec092a18eb18402b",
     label: "playlist",
     external: true,
   },
