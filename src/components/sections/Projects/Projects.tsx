@@ -1,11 +1,15 @@
 import SkeletonImage from "@/components/ui/SkeletonImage/SkeletonImage";
-import { projects } from "@/data/projects";
+import { getProjects } from "@/data/projects";
+import { getDictionary } from "@/i18n/server";
 import styles from "./Projects.module.css";
 
 
 
 
-export default function Projects() {
+export default async function Projects() {
+  const { locale, t } = await getDictionary();
+  const projects = getProjects(locale);
+
   return (
     <section
       id="projects"
@@ -31,24 +35,24 @@ export default function Projects() {
                 <path d="M6 18h6" />
                 <rect x="15" y="10" width="7" height="11" rx="1.5" />
               </svg>
-              Proyectos
+              {t.projectsSection.badge}
             </span>
             <span className={styles.line} aria-hidden="true" />
           </div>
 
           <h2 id="projects-title" className={styles.title}>
-            Proyectos <span className={styles.accent}>destacados</span>
+            {t.projectsSection.titleStart}{" "}
+            <span className={styles.accent}>
+              {t.projectsSection.titleAccent}
+            </span>
           </h2>
 
-          <p className={styles.subtitle}>
-            El nivel de calidad que busco alcanzar cada vez que me pongo a
-            trabajar en algo nuevo.
-          </p>
+          <p className={styles.subtitle}>{t.projectsSection.subtitle}</p>
         </div>
 
         <ul className={styles.list}>
           {projects.map((project) => (
-            <li key={project.title}>
+            <li key={project.slug}>
               <article className={styles.card}>
                 <div className={styles.media}>
                   <SkeletonImage

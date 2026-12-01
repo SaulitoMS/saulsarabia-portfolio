@@ -2,15 +2,20 @@
 import { siteConfig } from "@/config/site";
 import styles from "./Footer.module.css";
 import Link from "next/link";
+import { getDictionary } from "@/i18n/server";
 
 
-const links: { href: string; label: string; external?: boolean }[] = [
-  { href: "/proyectos", label: "proyectos" },
-  { href: "/sobre-mi", label: "sobre mí" },
-  { href: "/contacto", label: "contacto" },
+const links: {
+  href: string;
+  key: "projects" | "about" | "contact" | "playlist";
+  external?: boolean;
+}[] = [
+  { href: "/proyectos", key: "projects" },
+  { href: "/sobre-mi", key: "about" },
+  { href: "/contacto", key: "contact" },
   {
     href: "https://open.spotify.com/playlist/7IWOffpcFA6bUxnye6TAeT?si=ec092a18eb18402b",
-    label: "playlist",
+    key: "playlist",
     external: true,
   },
 ];
@@ -46,13 +51,15 @@ const socials = [
   },
 ];
 
-export default function Footer() {
+export default async function Footer() {
+  const { t } = await getDictionary();
+
   return (
     <footer className={styles.footer}>
       <p className={styles.brand}>{siteConfig.name}</p>
 
       <div className={styles.bottom}>
-        <nav aria-label="Pie de página">
+        <nav aria-label={t.footer.aria}>
           <ul className={styles.links}>
             {links.map((link) => (
               <li key={link.href}>
@@ -62,10 +69,10 @@ export default function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    {link.label}
+                    {t.nav[link.key]}
                   </a>
                 ) : (
-                  <Link href={link.href}>{link.label}</Link>
+                  <Link href={link.href}>{t.nav[link.key]}</Link>
                 )}
               </li>
             ))}
@@ -100,8 +107,8 @@ export default function Footer() {
         </ul>
 
         <p className={styles.copy}>
-          &copy; {new Date().getFullYear()} {siteConfig.name}. Todos los
-          derechos reservados.
+          &copy; {new Date().getFullYear()} {siteConfig.name}.{" "}
+          {t.footer.rights}
         </p>
       </div>
     </footer>

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Montserrat } from "next/font/google";
 import { siteConfig } from "@/config/site";
+import { getDictionary } from "@/i18n/server";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar/Navbar";
 
@@ -11,36 +12,40 @@ const montserrat = Montserrat({
   variable: "--font-montserrat",
 });
 
-export const metadata: Metadata = {
-  metadataBase: new URL(siteConfig.url),
-  title: {
-    default: siteConfig.title,
-    template: `%s | ${siteConfig.name}`,
-  },
-  description: siteConfig.description,
-  applicationName: siteConfig.name,
-  alternates: { canonical: "/" },
-  appleWebApp: {
-    capable: true,
-    title: siteConfig.name,
-    statusBarStyle: "black-translucent",
-  },
-  formatDetection: { telephone: false },
-  openGraph: {
-    type: "website",
-    locale: "es_MX",
-    url: siteConfig.url,
-    siteName: siteConfig.name,
-    title: siteConfig.title,
-    description: siteConfig.description,
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: siteConfig.title,
-    description: siteConfig.description,
-  },
-  robots: { index: true, follow: true },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getDictionary();
+
+  return {
+    metadataBase: new URL(siteConfig.url),
+    title: {
+      default: t.meta.home.title,
+      template: `%s | ${siteConfig.name}`,
+    },
+    description: t.meta.home.description,
+    applicationName: siteConfig.name,
+    alternates: { canonical: "/" },
+    appleWebApp: {
+      capable: true,
+      title: siteConfig.name,
+      statusBarStyle: "black-translucent",
+    },
+    formatDetection: { telephone: false },
+    openGraph: {
+      type: "website",
+      locale: t.meta.ogLocale,
+      url: siteConfig.url,
+      siteName: siteConfig.name,
+      title: t.meta.home.title,
+      description: t.meta.home.description,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: t.meta.home.title,
+      description: t.meta.home.description,
+    },
+    robots: { index: true, follow: true },
+  };
+}
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -49,13 +54,15 @@ export const viewport: Viewport = {
   themeColor: siteConfig.themeColor,
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const { locale, t } = await getDictionary();
+
   return (
-    <html lang="es" className={montserrat.variable}>
+    <html lang={locale} className={montserrat.variable}>
       <body>
-        <Navbar />
+        <Navbar locale={locale} dict={t.nav} />
         {children}
       </body>
     </html>

@@ -1,63 +1,11 @@
+import { getDictionary } from "@/i18n/server";
 import styles from "./Skills.module.css";
 
 const MAX_LEVEL = 5;
 
-const skillGroups = [
-  {
-    title: "Desarrollo Frontend",
-    skills: [
-      { name: "React", level: 5 },
-      { name: "Next.js", level: 5 },
-      { name: "JavaScript", level: 5 },
-      { name: "Tailwind CSS", level: 4 },
-      { name: "Angular", level: 3 },
-    ],
-  },
-  {
-    title: "Backend y bases de datos",
-    skills: [
-      { name: "Node.js", level: 5 },
-      { name: "Python (Flask)", level: 4 },
-      { name: "PostgreSQL", level: 4 },
-      { name: "Java (Spring Boot)", level: 3 },
-      { name: "C#", level: 4 },
-      { name: "C++", level: 3 },
-      { name: "MySQL", level: 3 },
-    ],
-  },
-  {
-    title: "Desarrollo móvil",
-    skills: [
-      { name: "Kotlin", level: 4 },
-      { name: "Flutter", level: 3 },
-    ],
-  },
-  {
-    title: "Web y CMS",
-    skills: [
-      { name: "WordPress", level: 4 },
-      { name: "PHP", level: 4 },
-      { name: "SEO técnico", level: 4 },
-      { name: "Google Analytics", level: 4 },
-    ],
-  },
-  {
-    title: "Infraestructura y herramientas",
-    skills: [
-      { name: "Git", level: 5 },
-      { name: "Docker", level: 4 },
-      { name: "Azure", level: 4 },
-    ],
-  },
-];
-
-function Dots({ level }: { level: number }) {
+function Dots({ level, label }: { level: number; label: string }) {
   return (
-    <span
-      className={styles.dots}
-      role="img"
-      aria-label={`Nivel ${level} de ${MAX_LEVEL}`}
-    >
+    <span className={styles.dots} role="img" aria-label={label}>
       {Array.from({ length: MAX_LEVEL }, (_, i) => (
         <span
           key={i}
@@ -68,7 +16,9 @@ function Dots({ level }: { level: number }) {
   );
 }
 
-export default function Skills() {
+export default async function Skills() {
+  const { t } = await getDictionary();
+
   return (
     <section
       id="skills"
@@ -92,25 +42,29 @@ export default function Skills() {
               >
                 <path d="M16 18l6-6-6-6M8 6l-6 6 6 6" />
               </svg>
-              Habilidades
+              {t.skills.badge}
             </span>
             <span className={styles.line} aria-hidden="true" />
           </div>
 
           <h2 id="skills-title" className={styles.title}>
-            Niveles de <span className={styles.accent}>habilidad</span>
+            {t.skills.titleStart}{" "}
+            <span className={styles.accent}>{t.skills.titleAccent}</span>
           </h2>
         </div>
 
         <div className={styles.groups}>
-          {skillGroups.map((group) => (
+          {t.skills.groups.map((group) => (
             <article key={group.title} className={styles.group}>
               <h3 className={styles.groupTitle}>{group.title}</h3>
               <ul className={styles.grid}>
                 {group.skills.map((skill) => (
                   <li key={skill.name} className={styles.skill}>
                     <span className={styles.name}>{skill.name}</span>
-                    <Dots level={skill.level} />
+                    <Dots
+                      level={skill.level}
+                      label={`${t.skills.level} ${skill.level} ${t.skills.of} ${MAX_LEVEL}`}
+                    />
                   </li>
                 ))}
               </ul>

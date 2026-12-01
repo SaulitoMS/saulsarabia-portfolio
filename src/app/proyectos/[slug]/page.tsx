@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { siteConfig } from "@/config/site";
 import { getProject, projects } from "@/data/projects";
+import { getDictionary } from "@/i18n/server";
 import ProjectDetailHero from "@/components/sections/ProjectDetailHero/ProjectDetailHero";
 import ProjectStory from "@/components/sections/ProjectStory/ProjectStory";
 import CTA from "@/components/sections/CTA/CTA";
@@ -17,7 +18,8 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const project = getProject(slug);
+  const { locale } = await getDictionary();
+  const project = getProject(slug, locale);
   if (!project) return {};
 
   const path = `/proyectos/${project.slug}`;
@@ -45,7 +47,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ProjectPage({ params }: Props) {
   const { slug } = await params;
-  const project = getProject(slug);
+  const { locale, t } = await getDictionary();
+  const project = getProject(slug, locale);
   if (!project) notFound();
 
   const url = `${siteConfig.url}/proyectos/${project.slug}`;
@@ -56,8 +59,8 @@ export default async function ProjectPage({ params }: Props) {
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Inicio", item: siteConfig.url },
-          { "@type": "ListItem", position: 2, name: "Proyectos", item: `${siteConfig.url}/proyectos` },
+          { "@type": "ListItem", position: 1, name: t.meta.breadcrumbHome, item: siteConfig.url },
+          { "@type": "ListItem", position: 2, name: t.meta.breadcrumbProjects, item: `${siteConfig.url}/proyectos` },
           { "@type": "ListItem", position: 3, name: project.title, item: url },
         ],
       },

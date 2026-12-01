@@ -1,25 +1,25 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import type { Dictionary } from "@/i18n/dictionaries";
 import styles from "./ContactForm.module.css";
 
 type Status = "idle" | "sending" | "success" | "error";
 type Field = "name" | "email" | "message";
 type Errors = Partial<Record<Field, string>>;
+type Texts = Dictionary["contact"];
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-function validate(data: Record<Field, string>): Errors {
+function validate(data: Record<Field, string>, t: Texts): Errors {
   const errors: Errors = {};
-  if (data.name.trim().length < 2) errors.name = "Escribe tu nombre.";
-  if (!EMAIL_RE.test(data.email.trim()))
-    errors.email = "Escribe un correo válido.";
-  if (data.message.trim().length < 10)
-    errors.message = "Cuéntame un poco más (mínimo 10 caracteres).";
+  if (data.name.trim().length < 2) errors.name = t.errors.name;
+  if (!EMAIL_RE.test(data.email.trim())) errors.email = t.errors.email;
+  if (data.message.trim().length < 10) errors.message = t.errors.message;
   return errors;
 }
 
-export default function ContactForm() {
+export default function ContactForm({ t }: { t: Texts }) {
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Errors>({});
 
@@ -36,7 +36,7 @@ export default function ContactForm() {
       website: String(fd.get("website") ?? ""),
     };
 
-    const found = validate(values);
+    const found = validate(values, t);
     setErrors(found);
     if (Object.keys(found).length > 0) return;
 
@@ -75,28 +75,28 @@ export default function ContactForm() {
                 <rect x="3" y="5" width="18" height="14" rx="2" />
                 <path d="m3 7 9 6 9-6" />
               </svg>
-              Contacto
+              {t.badge}
             </span>
             <span className={styles.line} aria-hidden="true" />
           </div>
 
           <h1 id="contact-title" className={styles.title}>
-            ¿Tienes un proyecto <span className={styles.accent}>en mente?</span>
+            {t.titleStart}{" "}
+            <span className={styles.accent}>{t.titleAccent}</span>
           </h1>
 
           <p className={styles.subtitle}>
-            Cuéntame tu idea y te respondo lo antes posible. También puedes
-            escribirme directamente a{" "}
+            {t.subtitleStart}{" "}
             <a href="mailto:saulsarabia2003@gmail.com" className={styles.mail}>
               saulsarabia2003@gmail.com
             </a>
-            .
+            {t.subtitleEnd}
           </p>
         </div>
 
         <form className={styles.form} onSubmit={onSubmit} noValidate>
           <div className={styles.field}>
-            <label htmlFor="name">Nombre</label>
+            <label htmlFor="name">{t.name}</label>
             <input
               id="name"
               name="name"
@@ -115,7 +115,7 @@ export default function ContactForm() {
           </div>
 
           <div className={styles.field}>
-            <label htmlFor="email">Correo electrónico</label>
+            <label htmlFor="email">{t.email}</label>
             <input
               id="email"
               name="email"
@@ -135,13 +135,13 @@ export default function ContactForm() {
 
           <div className={styles.field}>
             <label htmlFor="subject">
-              Asunto <span className={styles.optional}>(opcional)</span>
+              {t.subject} <span className={styles.optional}>{t.optional}</span>
             </label>
             <input id="subject" name="subject" type="text" maxLength={150} />
           </div>
 
           <div className={styles.field}>
-            <label htmlFor="message">Mensaje</label>
+            <label htmlFor="message">{t.message}</label>
             <textarea
               id="message"
               name="message"
@@ -160,7 +160,7 @@ export default function ContactForm() {
 
           {/* Campo trampa anti-spam: los humanos no lo ven */}
           <div className={styles.trap} aria-hidden="true">
-            <label htmlFor="website">No llenar</label>
+            <label htmlFor="website">{t.trap}</label>
             <input
               id="website"
               name="website"
@@ -175,7 +175,7 @@ export default function ContactForm() {
             className={styles.button}
             disabled={status === "sending"}
           >
-            {status === "sending" ? "Enviando..." : "Enviar mensaje"}
+            {status === "sending" ? t.sending : t.send}
             <svg
               width="18"
               height="18"
@@ -192,10 +192,8 @@ export default function ContactForm() {
           </button>
 
           <p className={styles.status} role="status" aria-live="polite">
-            {status === "success" &&
-              "¡Mensaje enviado! Te responderé muy pronto."}
-            {status === "error" &&
-              "No se pudo enviar el mensaje. Inténtalo de nuevo o escríbeme por correo."}
+            {status === "success" && t.success}
+            {status === "error" && t.error}
           </p>
         </form>
       </div>

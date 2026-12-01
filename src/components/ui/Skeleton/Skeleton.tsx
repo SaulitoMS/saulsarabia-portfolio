@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
+import { getDictionary } from "@/i18n/server";
 
 type SkeletonProps = {
   width?: string;
@@ -22,9 +23,11 @@ export default function Skeleton({
   );
 }
 
-export function SkeletonPage({ children }: { children: ReactNode }) {
+export async function SkeletonPage({ children }: { children: ReactNode }) {
+  const { t } = await getDictionary();
+
   return (
-    <main role="status" aria-busy="true" aria-label="Cargando contenido">
+    <main role="status" aria-busy="true" aria-label={t.loading}>
       {children}
     </main>
   );

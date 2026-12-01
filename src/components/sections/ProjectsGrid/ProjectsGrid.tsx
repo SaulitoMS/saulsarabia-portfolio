@@ -1,6 +1,7 @@
 import SkeletonImage from "@/components/ui/SkeletonImage/SkeletonImage";
 import Link from "next/link";
-import { projects } from "@/data/projects";
+import { getProjects } from "@/data/projects";
+import { getDictionary } from "@/i18n/server";
 import styles from "./ProjectsGrid.module.css";
 
 function GithubIcon() {
@@ -11,9 +12,12 @@ function GithubIcon() {
   );
 }
 
-export default function ProjectsGrid() {
+export default async function ProjectsGrid() {
+  const { locale, t } = await getDictionary();
+  const projects = getProjects(locale);
+
   return (
-    <section className={styles.section} aria-label="Lista de proyectos">
+    <section className={styles.section} aria-label={t.projectsGrid.aria}>
       <ul className={styles.grid}>
         {projects.map((project, i) => (
           <li key={project.slug}>
@@ -57,7 +61,7 @@ export default function ProjectsGrid() {
                     rel="noopener noreferrer"
                     className={styles.primary}
                   >
-                    Visitar sitio
+                    {t.projectsGrid.visit}
                   </a>
                 )}
                 {project.repoUrl ? (
@@ -67,7 +71,7 @@ export default function ProjectsGrid() {
                     rel="noopener noreferrer"
                     className={styles.secondary}
                   >
-                    Ver repositorio
+                    {t.projectsGrid.repo}
                     <GithubIcon />
                   </a>
                 ) : (
@@ -76,7 +80,7 @@ export default function ProjectsGrid() {
                     aria-disabled="true"
                     className={`${styles.secondary} ${styles.disabled}`}
                   >
-                    Repositorio privado
+                    {t.projectsGrid.privateRepo}
                     <GithubIcon />
                   </span>
                 )}

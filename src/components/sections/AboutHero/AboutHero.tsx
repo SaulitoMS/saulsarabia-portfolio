@@ -1,6 +1,9 @@
+import { getDictionary } from "@/i18n/server";
 import styles from "./AboutHero.module.css";
 
-export default function AboutHero() {
+export default async function AboutHero() {
+  const { t } = await getDictionary();
+
   return (
     <section className={styles.hero} aria-labelledby="about-hero-title">
       <div className={styles.inner}>
@@ -20,25 +23,18 @@ export default function AboutHero() {
               <circle cx="12" cy="8" r="4" />
               <path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8" />
             </svg>
-            Sobre mí
+            {t.about.badge}
           </span>
           <span className={styles.line} aria-hidden="true" />
         </div>
 
         <h1 id="about-hero-title" className={styles.title}>
-          Ingeniero en software que convierte <span className={styles.accent}>ideas</span> en productos
-          reales
+          {t.about.titleStart}{" "}
+          <span className={styles.accent}>{t.about.titleAccent}</span>{" "}
+          {t.about.titleEnd}
         </h1>
 
-        <p className={styles.description}>
-          Soy Saúl Sarabia, ingeniero en software egresado en 2025 de la
-          Universidad Autónoma de Occidente y desarrollador full stack con dos
-          años de experiencia construyendo aplicaciones web de principio a fin:
-          desde el diseño de la interfaz y la lógica del servidor hasta la base
-          de datos y el despliegue en la nube. Me apasiona escribir código
-          limpio, cuidar el rendimiento y crear soluciones que resuelvan
-          problemas concretos para las personas y los negocios.
-        </p>
+        <p className={styles.description}>{t.about.description}</p>
       </div>
     </section>
   );

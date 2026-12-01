@@ -1,6 +1,9 @@
+import { getDictionary } from "@/i18n/server";
 import styles from "./ProjectsHero.module.css";
 
-export default function ProjectsHero() {
+export default async function ProjectsHero() {
+  const { t } = await getDictionary();
+
   return (
     <section className={styles.hero} aria-labelledby="projects-hero-title">
       <div className={styles.inner}>
@@ -21,21 +24,18 @@ export default function ProjectsHero() {
               <path d="M6 18h6" />
               <rect x="15" y="10" width="7" height="11" rx="1.5" />
             </svg>
-            Proyectos
+            {t.projectsHero.badge}
           </span>
           <span className={styles.line} aria-hidden="true" />
         </div>
 
         <h1 id="projects-hero-title" className={styles.title}>
-          Cosas que he <span className={styles.accent}>construido</span> y
-          lanzado a producción
+          {t.projectsHero.titleStart}{" "}
+          <span className={styles.accent}>{t.projectsHero.titleAccent}</span>{" "}
+          {t.projectsHero.titleEnd}
         </h1>
 
-        <p className={styles.subtitle}>
-          Una selección de aplicaciones web, plataformas y herramientas en las
-          que he trabajado de principio a fin: diseño, desarrollo e
-          infraestructura.
-        </p>
+        <p className={styles.subtitle}>{t.projectsHero.subtitle}</p>
       </div>
     </section>
   );

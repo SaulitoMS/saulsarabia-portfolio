@@ -1,22 +1,78 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { LOCALE_COOKIE, type Locale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n/dictionaries";
 import styles from "./Navbar.module.css";
 
-const links: { href: string; label: string; external?: boolean }[] = [
-  { href: "/proyectos", label: "proyectos" },
-  { href: "/sobre-mi", label: "sobre mí" },
-  { href: "/contacto", label: "contacto" },
-  {
-    href: "https://open.spotify.com/playlist/7IWOffpcFA6bUxnye6TAeT?si=ec092a18eb18402b",
-    label: "playlist",
-    external: true,
-  },
-];
+function LanguageSwitch({
+  locale,
+  label,
+  className,
+  onChange,
+}: {
+  locale: Locale;
+  label: string;
+  className: string;
+  onChange: (next: Locale) => void;
+}) {
+  return (
+    <div className={className} role="group" aria-label={label}>
+      <button
+        type="button"
+        lang="es"
+        aria-label="Español"
+        aria-pressed={locale === "es"}
+        className={styles.langBtn}
+        onClick={() => onChange("es")}
+      >
+        ES
+      </button>
+      <span aria-hidden="true">/</span>
+      <button
+        type="button"
+        lang="en"
+        aria-label="English"
+        aria-pressed={locale === "en"}
+        className={styles.langBtn}
+        onClick={() => onChange("en")}
+      >
+        EN
+      </button>
+    </div>
+  );
+}
 
-export default function Navbar() {
+export default function Navbar({
+  locale,
+  dict,
+}: {
+  locale: Locale;
+  dict: Dictionary["nav"];
+}) {
   const [open, setOpen] = useState(false);
+  const router = useRouter();
+  const [, startTransition] = useTransition();
+
+  const links: { href: string; label: string; external?: boolean }[] = [
+    { href: "/proyectos", label: dict.projects },
+    { href: "/sobre-mi", label: dict.about },
+    { href: "/contacto", label: dict.contact },
+    {
+      href: "https://open.spotify.com/playlist/7IWOffpcFA6bUxnye6TAeT?si=ec092a18eb18402b",
+      label: dict.playlist,
+      external: true,
+    },
+  ];
+
+  function changeLocale(next: Locale) {
+    if (next === locale) return;
+    document.cookie = `${LOCALE_COOKIE}=${next}; path=/; max-age=31536000; samesite=lax`;
+    setOpen(false);
+    startTransition(() => router.refresh());
+  }
 
   // Bloquea el scroll y permite cerrar con Escape mientras el menú está abierto
   useEffect(() => {
@@ -48,11 +104,11 @@ export default function Navbar() {
 
   return (
     <header className={styles.header}>
-      <nav className={styles.nav} aria-label="Principal">
+      <nav className={styles.nav} aria-label={dict.aria}>
         <Link
           href="/"
           className={styles.logo}
-          aria-label="Inicio"
+          aria-label={dict.home}
           onClick={() => setOpen(false)}
         >
           SS
@@ -80,6 +136,16 @@ export default function Navbar() {
               )}
             </li>
           ))}
+
+          {/* Selector de idioma dentro del menú (solo móvil/tablet) */}
+          <li className={styles.langItem}>
+            <LanguageSwitch
+              locale={locale}
+              label={dict.language}
+              className={styles.langMobile}
+              onChange={changeLocale}
+            />
+          </li>
         </ul>
 
         <a
@@ -87,13 +153,21 @@ export default function Navbar() {
           download="Saul-Sarabia-CV.pdf"
           className={styles.cv}
         >
-          CV
+          {dict.cv}
         </a>
+
+        {/* Selector de idioma junto al CV (solo escritorio) */}
+        <LanguageSwitch
+          locale={locale}
+          label={dict.language}
+          className={styles.lang}
+          onChange={changeLocale}
+        />
 
         <button
           type="button"
           className={styles.burger}
-          aria-label={open ? "Cerrar menú" : "Abrir menú"}
+          aria-label={open ? dict.closeMenu : dict.openMenu}
           aria-expanded={open}
           aria-controls="menu"
           onClick={() => setOpen((prev) => !prev)}

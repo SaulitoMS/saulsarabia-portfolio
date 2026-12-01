@@ -63,6 +63,39 @@
   opacity: 0.7;
 }
 
+
+/* Selector de idioma */
+.lang {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-left: 1.25rem;
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+}
+
+.langBtn {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.55);
+  font: inherit;
+  font-weight: 600;
+  letter-spacing: inherit;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.langBtn:hover,
+.langBtn[aria-pressed="true"] {
+  color: #fff;
+}
+
+.langItem {
+  display: none;
+}
+
 /* Hamburguesa: sin fondo, solo las líneas */
 .burger {
   position: relative;
@@ -184,6 +217,27 @@
 
   .links.open li:nth-child(4) {
     transition-delay: 0.3s;
+  }
+
+    .lang {
+    display: none;
+  }
+
+  .links .langItem {
+    display: block;
+  }
+
+  .links.open li:nth-child(5) {
+    transition-delay: 0.36s;
+  }
+
+  .langMobile {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 1.1rem 0.25rem;
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 1.35rem;
   }
 
   .links a {

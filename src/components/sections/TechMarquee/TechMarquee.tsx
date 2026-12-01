@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { marqueeTechs, techCatalog } from "@/data/technologies";
 import styles from "./TechMarquee.module.css";
+import { getDictionary } from "@/i18n/server";
 
 const technologies = marqueeTechs.map((key) => ({
   key,
@@ -14,9 +15,11 @@ const loop = [
   ...technologies,
 ];
 
-export default function TechMarquee() {
+export default async function TechMarquee() {
+  const { t } = await getDictionary();
+
   return (
-    <section className={styles.section} aria-label="Tecnologías que uso">
+    <section className={styles.section} aria-label={t.marquee.aria}>
       <div className={styles.marquee}>
         <ul className={styles.track}>
           {loop.map((tech, i) => {

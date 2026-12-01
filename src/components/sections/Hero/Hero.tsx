@@ -1,19 +1,22 @@
 import Image from "next/image";
 import Link from "next/link";
+import { getDictionary } from "@/i18n/server";
 import styles from "./Hero.module.css";
 
-export default function Hero() {
+export default async function Hero() {
+  const { t } = await getDictionary();
+
   return (
-    <section className={styles.hero} aria-label="Inicio">
+    <section className={styles.hero} aria-label={t.hero.aria}>
       <h1 className={styles.title}>
-        <span className={styles.srOnly}>Saúl Sarabia, </span>
+        <span className={styles.srOnly}>{t.hero.srName}</span>
         <span className={styles.line}>FULL STACK</span>
         <span className={styles.line}>DEVELOPER</span>
       </h1>
 
       <Image
         src="/images/hero.png"
-        alt="Portada del portafolio de Saúl Sarabia, desarrollador full stack"
+        alt={t.hero.imageAlt}
         fill
         priority
         sizes="100vw"
@@ -22,17 +25,12 @@ export default function Hero() {
 
       <div className={styles.fade} aria-hidden="true" />
 
-
-
       <div className={styles.content}>
-        <p className={styles.tagline}>
-          Construyo aplicaciones web, móviles y sistemas logísticos de
-          principio a fin.
-        </p>
+        <p className={styles.tagline}>{t.hero.tagline}</p>
 
         <div className={styles.actions}>
           <Link href="/proyectos" className={styles.primary}>
-            Ver proyectos
+            {t.hero.projects}
             <svg
               width="18"
               height="18"
@@ -48,7 +46,7 @@ export default function Hero() {
             </svg>
           </Link>
           <Link href="/contacto" className={styles.secondary}>
-            Contacto
+            {t.hero.contact}
           </Link>
         </div>
       </div>

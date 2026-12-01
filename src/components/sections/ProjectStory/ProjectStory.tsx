@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import type { Project } from "@/data/projects";
 import { techCatalog } from "@/data/technologies";
 import styles from "./ProjectStory.module.css";
+import { getDictionary } from "@/i18n/server";
 
 function Heading({
   id,
@@ -19,12 +20,14 @@ function Heading({
   );
 }
 
-export default function ProjectStory({ project }: { project: Project }) {
+export default async function ProjectStory({ project }: { project: Project }) {
+  const { t } = await getDictionary();
+
   return (
     <div className={styles.wrapper}>
       <section className={styles.section} aria-labelledby="challenge-title">
-        <Heading id="challenge-title" lead="El">
-          reto
+        <Heading id="challenge-title" lead={t.story.challengeLead}>
+          {t.story.challenge}
         </Heading>
         <div className={styles.body}>
           {project.challenge.map((text) => (
@@ -34,15 +37,15 @@ export default function ProjectStory({ project }: { project: Project }) {
       </section>
 
       <section className={styles.section} aria-labelledby="solution-title">
-        <Heading id="solution-title" lead="La">
-          solución
+        <Heading id="solution-title" lead={t.story.solutionLead}>
+          {t.story.solution}
         </Heading>
         <div className={styles.body}>
           {project.solution.map((text) => (
             <p key={text}>{text}</p>
           ))}
 
-          <h3 className={styles.stackTitle}>Tecnologías utilizadas</h3>
+          <h3 className={styles.stackTitle}>{t.story.stack}</h3>
           <ul className={styles.stack}>
             {project.stack.map((key) => {
               const tech = techCatalog[key];
@@ -69,8 +72,8 @@ export default function ProjectStory({ project }: { project: Project }) {
       </section>
 
       <section className={styles.section} aria-labelledby="result-title">
-        <Heading id="result-title" lead="El">
-          resultado
+        <Heading id="result-title" lead={t.story.resultLead}>
+          {t.story.result}
         </Heading>
         <div className={styles.body}>
           {project.result.map((text) => (

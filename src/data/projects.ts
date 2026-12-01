@@ -1,4 +1,6 @@
 import type { TechKey } from "./technologies";
+import type { Locale } from "@/i18n/config";
+import { projectsEn } from "./projects.en";
 
 export type Project = {
   slug: string;
@@ -139,6 +141,14 @@ export const projects: Project[] = [
   },
 ];
 
-export function getProject(slug: string) {
-  return projects.find((project) => project.slug === slug);
+export function getProjects(locale: Locale): Project[] {
+  if (locale === "es") return projects;
+  return projects.map((project) => ({
+    ...project,
+    ...projectsEn[project.slug],
+  }));
+}
+
+export function getProject(slug: string, locale: Locale = "es") {
+  return getProjects(locale).find((project) => project.slug === slug);
 }

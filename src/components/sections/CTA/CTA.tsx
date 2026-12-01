@@ -1,8 +1,10 @@
 import Link from "next/link";
+import { getDictionary } from "@/i18n/server";
 import styles from "./CTA.module.css";
 
+export default async function CTA() {
+  const { t } = await getDictionary();
 
-export default function CTA() {
   return (
     <section
       id="contacto"
@@ -11,18 +13,16 @@ export default function CTA() {
     >
       <div className={styles.inner}>
         <h2 id="cta-title" className={styles.title}>
-          ¿Tienes un proyecto <span className={styles.accent}>en mente?</span>
+          {t.cta.titleStart}{" "}
+          <span className={styles.accent}>{t.cta.titleAccent}</span>
           <br />
-          Hagámoslo realidad
+          {t.cta.titleEnd}
         </h2>
 
-        <p className={styles.text}>
-          Estoy disponible para nuevos proyectos y colaboraciones. Cuéntame tu
-          idea y la convertimos en un producto digital.
-        </p>
+        <p className={styles.text}>{t.cta.text}</p>
 
         <Link href="/contacto" className={styles.button}>
-          Hablemos
+          {t.cta.button}
           <svg
             width="18"
             height="18"
