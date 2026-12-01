@@ -2,8 +2,12 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   images: {
+    formats: ["image/avif", "image/webp"],
     qualities: [75, 85],
-    minimumCacheTTL: 0,
+    minimumCacheTTL: 60 * 60 * 24 * 30,
+  },
+  experimental: {
+    inlineCss: true,
   },
   async headers() {
     return [
