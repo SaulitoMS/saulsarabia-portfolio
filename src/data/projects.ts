@@ -121,7 +121,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "rastreo-y-telemtria-de-unidades",
+    slug: "rastreo-y-telemetria-de-unidades",
     title: "Rastreo y Telemetría de Unidades",
     role: "Programador Fullstack",
     description: "Sistema web de rastreo y telemetría vehicular en tiempo real, diseñado para monitorear el recorrido de las unidades en ruta y automatizar el registro preciso de los tiempos de llegada y salida en cada sucursal.",

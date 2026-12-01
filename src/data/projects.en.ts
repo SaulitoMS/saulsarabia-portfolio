@@ -107,7 +107,7 @@ export const projectsEn: Record<string, ProjectTranslation> = {
     ],
   },
 
-  "rastreo-y-telemtria-de-unidades": {
+  "rastreo-y-telemetria-de-unidades": {
     title: "Vehicle Tracking and Telemetry",
     role: "Full Stack Developer",
     description:
