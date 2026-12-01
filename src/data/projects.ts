@@ -26,7 +26,7 @@ export const projects: Project[] = [
     description:
       "Aplicación de escritorio ligera para probar y gestionar servicios web (APIs), diseñada como una alternativa más rápida, intuitiva y con funciones ampliadas frente a herramientas tradicionales como Postman.",
     image: "/images/projects/project-1.png",
-    alt: "Captura del proyecto Prism Design Portfolio",
+    alt: "Captura del proyecto Sonda",
     tags: ["Electron", "React", "TypeScript"],
     repoUrl: "https://github.com/SaulitoMS/sonda",
     challenge: [
@@ -49,7 +49,7 @@ export const projects: Project[] = [
     role: "Programador Fullstack",
     description: "Sitio web principal de Uruz Envía y Recibe, diseñado para que los clientes coticen envíos, rastreen sus paquetes al instante y conozcan los servicios de la empresa, con un panel interno seguro para gestionar la información.",
     image: "/images/projects/project-2.png",
-    alt: "Captura del proyecto 2",
+    alt: "Captura del proyecto Uruz Landing Page",
     tags: ["Next.js", "TypeScript", "PostgreSQL"],
     websiteUrl: "https://uruz.com.mx/",
     challenge: ["El objetivo principal fue recuperar el control total de la presencia digital de la empresa mediante el desarrollo de un sitio web propio desde cero, ya que la plataforma anterior dependía de terceros y no contábamos con acceso a su código fuente. En estrecha colaboración con el equipo de mercadotecnia, se buscó proyectar una imagen renovada y dotar al área de autonomía operativa mediante un panel de administración propio, eliminando la dependencia de desarrollo para actualizaciones de contenido cotidiano. ",
@@ -69,7 +69,7 @@ export const projects: Project[] = [
     role: "Programador Fullstack",
     description: "Aplicación móvil para el registro de asistencia laboral, creada a raíz de la nueva Ley Federal del Trabajo en México para facilitar el control de entradas y salidas de forma ágil y ordenada.",
     image: "/images/projects/project-3.png",
-    alt: "Captura del proyecto 3",
+    alt: "Captura del proyecto Checador de Asistencias",
     tags: ["Python", "PostgreSQL"],
     challenge: ["A raíz de la nueva Ley Federal del Trabajo en México, surgió la necesidad de contar con un control de asistencia confiable, claro y adaptable a la operación real de la empresa. Uno de los principales retos técnicos fue desarrollar el algoritmo de reconocimiento facial para validar la identidad de cada colaborador de forma ágil y segura, evitando suplantaciones y funcionando bien en escenarios cotidianos de uso.",
       "A la par, el reto operativo estuvo en manejar horarios altamente cambiantes y rotativos, ya que conviven perfiles muy distintos —como choferes en ruta, personal de puestos y áreas administrativas— con jornadas, turnos y movimientos variables que un esquema rígido no lograría resolver sin fricciones."
@@ -87,7 +87,7 @@ export const projects: Project[] = [
     role: "Programador Fullstack",
     description: "Sitio web corporativo de Grupo Quimia, empresa de agroinsumos, renovado con motivo de su 30 aniversario para modernizar su imagen visual y ampliar su alcance hacia nuevos clientes.",
     image: "/images/projects/project-5.png",
-    alt: "Captura del proyecto 3",
+    alt: "Captura del proyecto Quimia Landing Page",
     tags: ["WordPress", "PHP"],
     websiteUrl: "https://quimia.com.mx/",
     challenge: ["Con motivo de su 30 aniversario, Grupo Quimia buscaba renovar su presencia digital para proyectar una imagen más sólida y llegar a nuevos clientes. El reto principal radicó en replantear por completo la arquitectura y estructuración del sitio web, ya que la versión anterior se limitaba únicamente a mostrar un catálogo básico de productos sin comunicar la trayectoria, identidad ni alcance de la compañía.",
@@ -106,7 +106,7 @@ export const projects: Project[] = [
     role: "Programador Fullstack",
     description: "Sistema de ruteo inteligente para Uruz, diseñado para enrutar guías y calcular las mejores rutas de entrega con Google Maps, optimizando tiempos de traslado, consumo de diésel y eficiencia operativa.",
     image: "/images/projects/project-4.png",
-    alt: "Captura del proyecto 3",
+    alt: "Captura del proyecto Ruteo Inteligente de Uruz",
     tags: ["Next.js", "Kotlin", "Google Maps"],
     challenge: ["Construir un sistema de ruteo inteligente implicó primero comprender a fondo cómo opera el ruteo logístico en la práctica y cómo funciona la geocodificación para transformar direcciones en coordenadas precisas. Uno de los puntos más sensibles fue lidiar con la calidad de los datos que maneja la empresa —direcciones incompletas, inconsistencias o formatos variables—, lo cual complica directamente la eficiencia y precisión al convertirlas en coordenadas en mapas y puede provocar desvíos o puntos mal ubicados si no se trata adecuadamente.",
       "A ello se sumó la complejidad operativa de soportar todo el ciclo en campo sobre una misma ruta: seguimiento en vivo de las unidades con viaje activo, entregas y recolectas a domicilio, escaneo de guías, prueba de entrega (POD), cobro contra entrega (COD), guías de retorno y demás eventos operativos sin perder trazabilidad ni fluidez en la ejecución diaria."
@@ -126,7 +126,7 @@ export const projects: Project[] = [
     role: "Programador Fullstack",
     description: "Sistema web de rastreo y telemetría vehicular en tiempo real, diseñado para monitorear el recorrido de las unidades en ruta y automatizar el registro preciso de los tiempos de llegada y salida en cada sucursal.",
     image: "/images/projects/project-6.png",
-    alt: "Captura del proyecto 3",
+    alt: "Captura del proyecto Rastreo y Telemetría de Unidades",
     tags: ["Python", "React", "PostgreSQL"],
     challenge: ["El principal reto del proyecto consistió en unificar información proveniente de dos proveedores de GPS distintos al mismo tiempo, bajo condiciones muy diferentes. Por un lado, el segundo proveedor ya contaba con una API lista para consumirse; pero el primero no ofrecía una API propia, por lo que fue necesario analizar la estructura exacta del JSON que enviaban sus equipos para diseñar un esquema y levantar una API receptora expuesta mediante un DDNS, capturar esos datos en PostgreSQL y mostrarlos junto con la otra fuente dentro de una misma plataforma.",
       "A esta integración heterogénea se sumó la necesidad de consolidar el seguimiento en tiempo real de las unidades y registrar con precisión sus llegadas y salidas en cada sucursal, evitando vacíos de información o inconsistencias entre ambos proveedores."

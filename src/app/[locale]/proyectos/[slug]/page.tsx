@@ -64,6 +64,7 @@ export default async function ProjectPage({ params }: Props) {
   if (!project) notFound();
 
   const url = `${siteConfig.url}${routePath(locale, "projects", project.slug)}`;
+  const sameAs = [project.websiteUrl, project.repoUrl].filter(Boolean);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -88,13 +89,17 @@ export default async function ProjectPage({ params }: Props) {
       },
       {
         "@type": "CreativeWork",
+        "@id": `${url}#project`,
         name: project.title,
         description: project.description,
         url,
+        mainEntityOfPage: { "@type": "WebPage", "@id": url },
         inLanguage: locale,
         image: `${siteConfig.url}${project.image}`,
         author: { "@type": "Person", name: siteConfig.name, url: siteConfig.url },
+        creator: { "@type": "Person", name: siteConfig.name, url: siteConfig.url },
         keywords: project.stack.join(", "),
+        ...(sameAs.length > 0 && { sameAs }),
       },
     ],
   };
