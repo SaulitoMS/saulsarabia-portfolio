@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import type { Dictionary } from "@/i18n/dictionaries";
 import styles from "./ContactForm.module.css";
+import { sendGAEvent } from "@next/third-parties/google";
 
 type Status = "idle" | "sending" | "success" | "error";
 type Field = "name" | "email" | "message";
@@ -50,6 +51,7 @@ export default function ContactForm({ t }: { t: Texts }) {
       if (!res.ok) throw new Error();
       form.reset();
       setStatus("success");
+      sendGAEvent("event", "generate_lead", { method: "contact_form" });
     } catch {
       setStatus("error");
     }

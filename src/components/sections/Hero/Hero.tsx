@@ -16,7 +16,7 @@ export default async function Hero() {
       </h1>
 
       <Image
-        src="/images/hero.png"
+        src="/images/hero.webp"
         alt={t.hero.imageAlt}
         fill
         priority
