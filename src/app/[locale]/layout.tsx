@@ -6,6 +6,7 @@ import { dictionaries } from "@/i18n/dictionaries";
 import { initLocale } from "@/i18n/server";
 import "../globals.css";
 import Navbar from "@/components/layout/Navbar/Navbar";
+import { GoogleAnalytics } from "@next/third-parties/google";
 
 const montserrat = localFont({
   src: [
@@ -58,6 +59,9 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       "México",
     ],
     alternates: pageAlternates(locale, "home"),
+    verification: {
+      google: process.env.GOOGLE_SITE_VERIFICATION,
+    },
     appleWebApp: {
       capable: true,
       title: siteConfig.name,
@@ -100,6 +104,9 @@ export default async function RootLayout({
       <body>
         <Navbar locale={locale} dict={t.nav} />
         {children}
+        {process.env.NEXT_PUBLIC_GA_ID && (
+          <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />
+        )}
       </body>
     </html>
   );
