@@ -2,35 +2,46 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { siteConfig } from "@/config/site";
 import { getProject, projects } from "@/data/projects";
-import { getDictionary } from "@/i18n/server";
+import {
+  isLocale,
+  locales,
+  pageAlternates,
+  routePath,
+} from "@/i18n/config";
+import { dictionaries } from "@/i18n/dictionaries";
+import { initLocale } from "@/i18n/server";
 import ProjectDetailHero from "@/components/sections/ProjectDetailHero/ProjectDetailHero";
 import ProjectStory from "@/components/sections/ProjectStory/ProjectStory";
 import CTA from "@/components/sections/CTA/CTA";
 import Footer from "@/components/layout/Footer/Footer";
 
-type Props = { params: Promise<{ slug: string }> };
+type Props = { params: Promise<{ locale: string; slug: string }> };
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return projects.map((project) => ({ slug: project.slug }));
+  return locales.flatMap((locale) =>
+    projects.map((project) => ({ locale, slug: project.slug })),
+  );
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug } = await params;
-  const { locale } = await getDictionary();
+  const { locale, slug } = await params;
+  if (!isLocale(locale)) return {};
   const project = getProject(slug, locale);
   if (!project) return {};
 
-  const path = `/proyectos/${project.slug}`;
+  const path = routePath(locale, "projects", project.slug);
   const title = `${project.title} | ${siteConfig.name}`;
 
   return {
     title: project.title,
     description: project.description,
-    alternates: { canonical: path },
+    alternates: pageAlternates(locale, "projects", project.slug),
     openGraph: {
       type: "article",
+      locale: dictionaries[locale].meta.ogLocale,
+      siteName: siteConfig.name,
       url: `${siteConfig.url}${path}`,
       title,
       description: project.description,
@@ -46,12 +57,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function ProjectPage({ params }: Props) {
+  const locale = await initLocale(params);
   const { slug } = await params;
-  const { locale, t } = await getDictionary();
+  const t = dictionaries[locale];
   const project = getProject(slug, locale);
   if (!project) notFound();
 
-  const url = `${siteConfig.url}/proyectos/${project.slug}`;
+  const url = `${siteConfig.url}${routePath(locale, "projects", project.slug)}`;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -59,8 +71,18 @@ export default async function ProjectPage({ params }: Props) {
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: t.meta.breadcrumbHome, item: siteConfig.url },
-          { "@type": "ListItem", position: 2, name: t.meta.breadcrumbProjects, item: `${siteConfig.url}/proyectos` },
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: t.meta.breadcrumbHome,
+            item: `${siteConfig.url}${routePath(locale, "home")}`,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: t.meta.breadcrumbProjects,
+            item: `${siteConfig.url}${routePath(locale, "projects")}`,
+          },
           { "@type": "ListItem", position: 3, name: project.title, item: url },
         ],
       },
@@ -69,6 +91,7 @@ export default async function ProjectPage({ params }: Props) {
         name: project.title,
         description: project.description,
         url,
+        inLanguage: locale,
         image: `${siteConfig.url}${project.image}`,
         author: { "@type": "Person", name: siteConfig.name, url: siteConfig.url },
         keywords: project.stack.join(", "),

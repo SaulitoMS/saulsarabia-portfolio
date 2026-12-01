@@ -3,22 +3,17 @@ import { siteConfig } from "@/config/site";
 import styles from "./Footer.module.css";
 import Link from "next/link";
 import { getDictionary } from "@/i18n/server";
+import { routePath } from "@/i18n/config";
 
 
-const links: {
-  href: string;
-  key: "projects" | "about" | "contact" | "playlist";
-  external?: boolean;
-}[] = [
-  { href: "/proyectos", key: "projects" },
-  { href: "/sobre-mi", key: "about" },
-  { href: "/contacto", key: "contact" },
-  {
-    href: "https://open.spotify.com/playlist/7IWOffpcFA6bUxnye6TAeT?si=ec092a18eb18402b",
-    key: "playlist",
-    external: true,
-  },
-];
+const links = [
+  { key: "projects", route: "projects" },
+  { key: "about", route: "about" },
+  { key: "contact", route: "contact" },
+] as const;
+
+const PLAYLIST_URL =
+  "https://open.spotify.com/playlist/7IWOffpcFA6bUxnye6TAeT?si=ec092a18eb18402b";
 
 const socials = [
   {
@@ -52,7 +47,7 @@ const socials = [
 ];
 
 export default async function Footer() {
-  const { t } = await getDictionary();
+  const { locale, t } = await getDictionary();
 
   return (
     <footer className={styles.footer}>
@@ -62,20 +57,17 @@ export default async function Footer() {
         <nav aria-label={t.footer.aria}>
           <ul className={styles.links}>
             {links.map((link) => (
-              <li key={link.href}>
-                {link.external ? (
-                  <a
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {t.nav[link.key]}
-                  </a>
-                ) : (
-                  <Link href={link.href}>{t.nav[link.key]}</Link>
-                )}
+              <li key={link.key}>
+                <Link href={routePath(locale, link.route)}>
+                  {t.nav[link.key]}
+                </Link>
               </li>
             ))}
+            <li>
+              <a href={PLAYLIST_URL} target="_blank" rel="noopener noreferrer">
+                {t.nav.playlist}
+              </a>
+            </li>
           </ul>
         </nav>
 

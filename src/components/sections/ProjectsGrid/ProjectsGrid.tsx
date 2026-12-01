@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getProjects } from "@/data/projects";
 import { getDictionary } from "@/i18n/server";
 import styles from "./ProjectsGrid.module.css";
+import { routePath } from "@/i18n/config";
 
 function GithubIcon() {
   return (
@@ -36,7 +37,7 @@ export default async function ProjectsGrid() {
               <div className={styles.info}>
                 <h2 className={styles.projectTitle}>
                   <Link
-                    href={`/proyectos/${project.slug}`}
+                    href={routePath(locale, "projects", project.slug)}
                     className={styles.cardLink}
                   >
                     {project.title}

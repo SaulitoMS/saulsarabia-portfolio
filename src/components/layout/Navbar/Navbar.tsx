@@ -1,46 +1,53 @@
 "use client";
 
-import { useEffect, useState, useTransition } from "react";
-import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { LOCALE_COOKIE, type Locale } from "@/i18n/config";
+import { alternatePath, routePath, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import styles from "./Navbar.module.css";
 
+const PLAYLIST_URL =
+  "https://open.spotify.com/playlist/7IWOffpcFA6bUxnye6TAeT?si=ec092a18eb18402b";
+
 function LanguageSwitch({
   locale,
+  pathname,
   label,
   className,
-  onChange,
+  onNavigate,
 }: {
   locale: Locale;
+  pathname: string;
   label: string;
   className: string;
-  onChange: (next: Locale) => void;
+  onNavigate: () => void;
 }) {
   return (
     <div className={className} role="group" aria-label={label}>
-      <button
-        type="button"
+      <Link
+        href={alternatePath(pathname, "es")}
+        hrefLang="es"
         lang="es"
         aria-label="Español"
-        aria-pressed={locale === "es"}
+        aria-current={locale === "es" ? "true" : undefined}
         className={styles.langBtn}
-        onClick={() => onChange("es")}
+        onClick={onNavigate}
       >
         ES
-      </button>
+      </Link>
       <span aria-hidden="true">/</span>
-      <button
-        type="button"
+      <Link
+        href={alternatePath(pathname, "en")}
+        hrefLang="en"
         lang="en"
         aria-label="English"
-        aria-pressed={locale === "en"}
+        aria-current={locale === "en" ? "true" : undefined}
         className={styles.langBtn}
-        onClick={() => onChange("en")}
+        onClick={onNavigate}
       >
         EN
-      </button>
+      </Link>
     </div>
   );
 }
@@ -53,28 +60,13 @@ export default function Navbar({
   dict: Dictionary["nav"];
 }) {
   const [open, setOpen] = useState(false);
-  const router = useRouter();
-  const [, startTransition] = useTransition();
+  const pathname = usePathname();
 
-  const links: { href: string; label: string; external?: boolean }[] = [
-    { href: "/proyectos", label: dict.projects },
-    { href: "/sobre-mi", label: dict.about },
-    { href: "/contacto", label: dict.contact },
-    {
-      href: "https://open.spotify.com/playlist/7IWOffpcFA6bUxnye6TAeT?si=ec092a18eb18402b",
-      label: dict.playlist,
-      external: true,
-    },
+  const links = [
+    { href: routePath(locale, "projects"), label: dict.projects },
+    { href: routePath(locale, "about"), label: dict.about },
+    { href: routePath(locale, "contact"), label: dict.contact },
   ];
-
-  function changeLocale(next: Locale) {
-    if (next === locale) return;
-    document.cookie = `${LOCALE_COOKIE}=${next}; path=/; max-age=31536000; samesite=lax${
-      location.protocol === "https:" ? "; secure" : ""
-    }`;
-    setOpen(false);
-    startTransition(() => router.refresh());
-  }
 
   // Bloquea el scroll y permite cerrar con Escape mientras el menú está abierto
   useEffect(() => {
@@ -108,7 +100,7 @@ export default function Navbar({
     <header className={styles.header}>
       <nav className={styles.nav} aria-label={dict.aria}>
         <Link
-          href="/"
+          href={routePath(locale, "home")}
           className={styles.logo}
           aria-label={dict.home}
           onClick={() => setOpen(false)}
@@ -122,30 +114,30 @@ export default function Navbar({
         >
           {links.map((link) => (
             <li key={link.href}>
-              {link.external ? (
-                <a
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => setOpen(false)}
-                >
-                  {link.label}
-                </a>
-              ) : (
-                <Link href={link.href} onClick={() => setOpen(false)}>
-                  {link.label}
-                </Link>
-              )}
+              <Link href={link.href} onClick={() => setOpen(false)}>
+                {link.label}
+              </Link>
             </li>
           ))}
+          <li>
+            <a
+              href={PLAYLIST_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setOpen(false)}
+            >
+              {dict.playlist}
+            </a>
+          </li>
 
           {/* Selector de idioma dentro del menú (solo móvil/tablet) */}
           <li className={styles.langItem}>
             <LanguageSwitch
               locale={locale}
+              pathname={pathname}
               label={dict.language}
               className={styles.langMobile}
-              onChange={changeLocale}
+              onNavigate={() => setOpen(false)}
             />
           </li>
         </ul>
@@ -161,9 +153,10 @@ export default function Navbar({
         {/* Selector de idioma junto al CV (solo escritorio) */}
         <LanguageSwitch
           locale={locale}
+          pathname={pathname}
           label={dict.language}
           className={styles.lang}
-          onChange={changeLocale}
+          onNavigate={() => setOpen(false)}
         />
 
         <button

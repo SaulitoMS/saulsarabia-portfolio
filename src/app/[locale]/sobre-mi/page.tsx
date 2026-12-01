@@ -1,23 +1,31 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
-import { getDictionary } from "@/i18n/server";
+import { isLocale, pageAlternates, routePath } from "@/i18n/config";
+import { dictionaries } from "@/i18n/dictionaries";
+import { initLocale } from "@/i18n/server";
 import AboutHero from "@/components/sections/AboutHero/AboutHero";
 import Experience from "@/components/sections/Experience/Experience";
 import Skills from "@/components/sections/Skills/Skills";
 import CTA from "@/components/sections/CTA/CTA";
 import Footer from "@/components/layout/Footer/Footer";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const { t } = await getDictionary();
+type Props = { params: Promise<{ locale: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isLocale(locale)) return {};
+  const t = dictionaries[locale];
   const { title, description } = t.meta.about;
 
   return {
     title,
     description,
-    alternates: { canonical: "/sobre-mi" },
+    alternates: pageAlternates(locale, "about"),
     openGraph: {
       type: "profile",
-      url: `${siteConfig.url}/sobre-mi`,
+      locale: t.meta.ogLocale,
+      siteName: siteConfig.name,
+      url: `${siteConfig.url}${routePath(locale, "about")}`,
       title: `${title} | ${siteConfig.name}`,
       description,
     },
@@ -29,14 +37,17 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function SobreMiPage() {
-  const { t } = await getDictionary();
+export default async function SobreMiPage({ params }: Props) {
+  const locale = await initLocale(params);
+  const t = dictionaries[locale];
+  const url = `${siteConfig.url}${routePath(locale, "about")}`;
 
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
     name: `${t.meta.about.title} | ${siteConfig.name}`,
-    url: `${siteConfig.url}/sobre-mi`,
+    url,
+    inLanguage: locale,
     description: t.meta.about.description,
     mainEntity: {
       "@type": "Person",
@@ -52,8 +63,8 @@ export default async function SobreMiPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-  __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-}}
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
       />
       <AboutHero />
       <Experience />

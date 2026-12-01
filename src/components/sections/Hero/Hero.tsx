@@ -2,9 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { getDictionary } from "@/i18n/server";
 import styles from "./Hero.module.css";
+import { routePath } from "@/i18n/config";
 
 export default async function Hero() {
-  const { t } = await getDictionary();
+  const { locale, t } = await getDictionary();
 
   return (
     <section className={styles.hero} aria-label={t.hero.aria}>
@@ -30,7 +31,7 @@ export default async function Hero() {
         <p className={styles.tagline}>{t.hero.tagline}</p>
 
         <div className={styles.actions}>
-          <Link href="/proyectos" className={styles.primary}>
+          <Link href={routePath(locale, "projects")} className={styles.primary}>
             {t.hero.projects}
             <svg
               width="18"
@@ -46,7 +47,7 @@ export default async function Hero() {
               <path d="M7 17 17 7M8 7h9v9" />
             </svg>
           </Link>
-          <Link href="/contacto" className={styles.secondary}>
+          <Link href={routePath(locale, "contact")} className={styles.secondary}>
             {t.hero.contact}
           </Link>
         </div>

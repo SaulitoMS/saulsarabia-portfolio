@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { getDictionary } from "@/i18n/server";
 import styles from "./CTA.module.css";
+import { routePath } from "@/i18n/config";
 
 export default async function CTA() {
-  const { t } = await getDictionary();
+  const { locale, t } = await getDictionary();
 
   return (
     <section
@@ -21,7 +22,7 @@ export default async function CTA() {
 
         <p className={styles.text}>{t.cta.text}</p>
 
-        <Link href="/contacto" className={styles.button}>
+        <Link href={routePath(locale, "contact")} className={styles.button}>
           {t.cta.button}
           <svg
             width="18"
