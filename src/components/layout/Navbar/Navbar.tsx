@@ -69,7 +69,9 @@ export default function Navbar({
 
   function changeLocale(next: Locale) {
     if (next === locale) return;
-    document.cookie = `${LOCALE_COOKIE}=${next}; path=/; max-age=31536000; samesite=lax`;
+    document.cookie = `${LOCALE_COOKIE}=${next}; path=/; max-age=31536000; samesite=lax${
+      location.protocol === "https:" ? "; secure" : ""
+    }`;
     setOpen(false);
     startTransition(() => router.refresh());
   }
