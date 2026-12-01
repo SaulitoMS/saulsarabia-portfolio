@@ -23,6 +23,18 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     description: t.meta.home.description,
     applicationName: siteConfig.name,
+    authors: [{ name: siteConfig.name, url: siteConfig.url }],
+    creator: siteConfig.name,
+    keywords: [
+      "desarrollador full stack",
+      "full stack developer",
+      "Next.js",
+      "React",
+      "TypeScript",
+      "portafolio",
+      "Sinaloa",
+      "México",
+    ],
     alternates: { canonical: "/" },
     appleWebApp: {
       capable: true,
