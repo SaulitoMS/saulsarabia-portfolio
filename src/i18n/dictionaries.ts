@@ -2,6 +2,14 @@ import type { Locale } from "./config";
 
 const es = {
   loading: "Cargando contenido",
+    notFound: {
+    badge: "Error 404",
+    titleStart: "Esta página",
+    titleAccent: "no existe",
+    text: "Puede que el enlace esté roto o que la página se haya movido. Vuelve al inicio o revisa mis proyectos.",
+    home: "Volver al inicio",
+    projects: "Ver proyectos",
+  },
   meta: {
     ogLocale: "es_MX",
     jobTitle: "Desarrollador Full Stack",
@@ -245,6 +253,14 @@ export type Dictionary = typeof es;
 
 const en: Dictionary = {
   loading: "Loading content",
+    notFound: {
+    badge: "Error 404",
+    titleStart: "This page",
+    titleAccent: "doesn't exist",
+    text: "The link may be broken or the page may have moved. Head back home or take a look at my projects.",
+    home: "Back to home",
+    projects: "View projects",
+  },
   meta: {
     ogLocale: "en_US",
     jobTitle: "Full Stack Developer",
