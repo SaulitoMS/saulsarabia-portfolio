@@ -27,10 +27,18 @@ export default async function Home({
       },
       {
         "@type": "Person",
+        "@id": `${siteConfig.url}/#person`,
         name: siteConfig.name,
+        alternateName: ["Saul Sarabia", "SaulitoMS"],
         url: siteConfig.url,
+        image: `${siteConfig.url}/images/testimonials/saul.jpeg`,
         jobTitle: t.meta.jobTitle,
         description: t.meta.home.description,
+        address: {
+          "@type": "PostalAddress",
+          addressRegion: "Sinaloa",
+          addressCountry: "MX",
+        },
         sameAs: [
           "https://www.linkedin.com/in/saulitoss/",
           "https://github.com/SaulitoMS",
