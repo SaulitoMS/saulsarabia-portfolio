@@ -19,6 +19,7 @@ export default async function Hero() {
         alt={t.hero.imageAlt}
         fill
         priority
+        fetchPriority="high"
         sizes="100vw"
         className={styles.image}
       />
